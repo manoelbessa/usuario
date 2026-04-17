@@ -21,8 +21,10 @@ public class UsuarioConverter {
                 .nome(dto.getNome())
                 .email(dto.getEmail())
                 .senha(dto.getSenha())
-                .enderecos(paraListaEndereco(dto.getEnderecos()))
-                .telefones(paraListaTelefones(dto.getTelefones()))
+                .enderecos(dto.getEnderecos() != null ?
+                        paraListaEndereco(dto.getEnderecos()) : null )
+                .telefones(dto.getTelefones() != null ?
+                        paraListaTelefones(dto.getTelefones()) : null)
                 .build();
     }
 
@@ -65,8 +67,10 @@ public class UsuarioConverter {
                 .nome(entity.getNome())
                 .email(entity.getEmail())
                 .senha(entity.getSenha())
-                .enderecos(paraListaEnderecoDTO(entity.getEnderecos()))
-                .telefones(paraListaTelefoneDTO(entity.getTelefones()))
+                .enderecos(entity.getEnderecos() != null ?
+                        paraListaEnderecoDTO(entity.getEnderecos()) : null )
+                .telefones(entity.getTelefones() != null ?
+                        paraListaTelefoneDTO(entity.getTelefones()) : null)
                 .build();
     }
 

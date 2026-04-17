@@ -37,7 +37,7 @@ public class UsuarioController {
         );
         return "Bearer " +  jwtUtil.generateToken(authentication.getName());
     }
-
+    @CrossOrigin(origins = "http://localhost:8081")
     @GetMapping
     public ResponseEntity<UsuarioDTO> buscaUsuarioPorEmail(@RequestParam("email") String email){
         return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email));
